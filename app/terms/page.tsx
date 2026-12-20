@@ -23,7 +23,7 @@ export default function Terms() {
       <p>The text, design, logo and code of this site belong to Codon Labs or its licensors. You may view and share links to the site, but you may not copy or reuse its content without our written permission.</p>
 
       <h2>Acceptable use</h2>
-      <p>Do not misuse the site: no attempts to disrupt it, gain unauthorised access, send spam through the contact form, or use automated tools to harvest content.</p>
+      <p>Do not misuse the site: no attempts to disrupt it, gain unauthorised access, send us spam, or use automated tools to harvest content.</p>
 
       <h2>Links to other sites</h2>
       <p>The site may link to third-party services, such as our booking calendar. We are not responsible for their content or practices.</p>

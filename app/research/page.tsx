@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import PostList from '@/components/PostList';
-import { postsIn, topics } from '@/lib/posts';
+import { site } from '@/lib/content';
+import { newestFirst, topics } from '@/lib/posts';
 
-const posts = postsIn('research');
+const posts = newestFirst();
 
 export const metadata: Metadata = {
   title: 'Research',
-  description: 'Research and writing from Codon Labs on biopharma science and the pharma market, with sources and methods shown.',
+  description: 'Research and practical notes from Codon Labs on biopharma science, the pharma market and using AI at work.',
   alternates: { canonical: '/research' },
   robots: posts.length ? undefined : { index: false, follow: true },
 };
@@ -20,22 +21,27 @@ export default function Research() {
       <main className="pub wrap">
         <header>
           <h1>Research</h1>
-          <p>Our work on biopharma research and the market. Every piece shows its sources and how we did it.</p>
+          <p>Biopharma science, the pharma market, and what we learn from putting AI to work.</p>
         </header>
-        <div className="topics">
-          {Object.entries(topics).map(([key, t]) => {
-            const list = posts.filter((p) => p.section === 'research' && p.topic === key);
-            return (
-              <section key={key} className={list.length ? undefined : 'soon'}>
+        {posts.length ? (
+          <PostList posts={posts} />
+        ) : (
+          <div className="topics">
+            {Object.entries(topics).map(([key, t]) => (
+              <section key={key}>
                 <div>
                   <h2>{t.name}</h2>
                   <p>{t.text}</p>
                 </div>
-                {list.length ? <PostList posts={list} /> : <p className="topic-note">Nothing published yet.</p>}
+                {key === 'practice' && (
+                  <p className="topics-ask">
+                    The first pieces are on their way. What should we look into? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+                  </p>
+                )}
               </section>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </main>
       <Footer />
     </>

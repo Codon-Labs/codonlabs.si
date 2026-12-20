@@ -10,7 +10,6 @@ export default function Footer() {
         </a>
         <div className="foot-links">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href="/blog">Blog</a>
           <a href="/research">Research</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

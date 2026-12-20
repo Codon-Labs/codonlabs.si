@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { approach } from '@/lib/content';
 import { LogoMark } from './Icons';
 
-// Three steps, three parts of the symbol: the part for the step being read is filled in
+// Three steps, three parts of the symbol. The card being read takes the colour of the part it adds.
 export default function Approach() {
   const [step, setStep] = useState(0);
   const list = useRef<HTMLOListElement>(null);
@@ -22,11 +22,18 @@ export default function Approach() {
         <LogoMark />
       </div>
       <ol ref={list}>
-        {approach.map((a) => (
-          <li key={a.name}>
+        {approach.map((a, i) => (
+          <li key={a.name} className={i === step ? 'now' : undefined}>
             <h3>{a.name}</h3>
             <p>{a.text}</p>
-            <p className="ap-out">You get: {a.outputs.map((o) => o.charAt(0).toLowerCase() + o.slice(1)).join(', ')}.</p>
+            <div className="ap-get">
+              <h4>You get</h4>
+              <ul>
+                {a.outputs.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ol>

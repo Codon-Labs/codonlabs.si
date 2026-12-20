@@ -14,7 +14,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Contact form:</strong> your name, work email, company (optional) and the message you write.
+          <strong>Email:</strong> your address and whatever you write to us.
         </li>
         <li>
           <strong>Booking a call:</strong> the details you enter in our scheduling calendar, which is provided by Google Calendar appointment scheduling.
@@ -31,7 +31,7 @@ export default function Privacy() {
       <p>We use your details only to reply to you, arrange and hold calls, and run our consulting business. We do not sell your data and we do not use it for advertising.</p>
 
       <h2>Who processes it</h2>
-      <p>We use a small number of service providers to run the site and handle enquiries: Vercel (hosting), Google (forms, email and calendar). They process data on our behalf under their own terms.</p>
+      <p>We use a small number of service providers to run the site and handle enquiries: Vercel (hosting), Google (email and calendar). They process data on our behalf under their own terms.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep enquiry details for as long as needed to respond and to follow up on a relationship you start with us, then delete them on request or when they are no longer needed.</p>

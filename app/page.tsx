@@ -10,7 +10,7 @@ import HeroArt from '@/components/HeroArt';
 import Reveal from '@/components/Reveal';
 import ServiceArt from '@/components/ServiceArt';
 import Start from '@/components/Start';
-import { ModalButton } from '@/components/ContactModal';
+import { BookButton } from '@/components/ContactModal';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -34,9 +34,7 @@ export default function Home() {
                 ))}
               </h1>
               <p>{hero.lede}</p>
-              <ModalButton tab="book" className="btn btn-hero">
-                Book a call
-              </ModalButton>
+              <BookButton className="btn btn-hero" />
             </div>
             <HeroArt />
           </div>
@@ -105,9 +103,7 @@ export default function Home() {
           </div>
           <div className="svc-help">
             <p>Not sure which one you need? Tell us about the process and we’ll tell you where to start.</p>
-            <ModalButton tab="message" className="btn btn-line">
-              Send a message
-            </ModalButton>
+            <BookButton className="btn btn-line" />
           </div>
         </section>
 
@@ -146,14 +142,7 @@ export default function Home() {
               <p>
                 In 30 minutes we will tell you where AI can help first, and where it can’t. Or write to <a href={`mailto:${site.email}`}>{site.email}</a>.
               </p>
-              <div className="actions">
-                <ModalButton tab="book" className="btn btn-white">
-                  Book a call
-                </ModalButton>
-                <ModalButton tab="message" className="btn btn-outline">
-                  Send a message
-                </ModalButton>
-              </div>
+              <BookButton className="btn btn-white" />
             </div>
           </div>
         </section>

@@ -2,8 +2,8 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // The old Insights page is now the blog
-  redirects: async () => [{ source: '/insights', destination: '/blog', permanent: true }],
+  // Insights and Blog are now part of Research
+  redirects: async () => ['/insights', '/blog'].map((source) => ({ source, destination: '/research', permanent: true })),
 };
 
 export default nextConfig;

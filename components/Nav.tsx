@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { nav } from '@/lib/content';
 import { Logo } from './Icons';
-import { ModalButton } from './ContactModal';
+import { BookButton } from './ContactModal';
 
 export default function Nav() {
   const [menu, setMenu] = useState(false);
@@ -27,9 +27,7 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
-          <ModalButton tab="book" className="btn btn-ink">
-            Book a call
-          </ModalButton>
+          <BookButton className="btn btn-ink" />
         </nav>
         <button type="button" className="menu-btn" aria-controls="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           {menu ? 'Close' : 'Menu'}
