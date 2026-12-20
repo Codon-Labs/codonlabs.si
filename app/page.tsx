@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { annex22, faqs, functions, hero, services, site, standards } from '@/lib/content';
+import { faqs, functions, hero, services, site } from '@/lib/content';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import SignOff from '@/components/SignOff';
@@ -104,27 +104,6 @@ export default function Home() {
           <div className="svc-help">
             <p>Not sure which one you need? Tell us about the process and we’ll tell you where to start.</p>
             <BookButton className="btn btn-line" />
-          </div>
-        </section>
-
-        <section className="rules" id="standards">
-          <div className="wrap">
-            <h2>Some decisions should not go to generative AI.</h2>
-            <div className="rules-grid">
-              <h3>The rules we design to</h3>
-              <p>
-                The <a href={annex22}>draft of EU GMP Annex 22</a> keeps generative AI out of critical manufacturing decisions, and we design to that line. We use it to draft, summarise and prepare. When a process needs a simpler
-                tool, we say so.
-              </p>
-            </div>
-            <dl>
-              {standards.map((s) => (
-                <div key={s.name}>
-                  <dt>{s.name}</dt>
-                  <dd>{s.text}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 

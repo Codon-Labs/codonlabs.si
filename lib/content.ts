@@ -14,7 +14,6 @@ export const site = {
 export const nav = [
   { href: '/#work', label: 'What we do' },
   { href: '/#approach', label: 'How we work' },
-  { href: '/#standards', label: 'Standards' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/research', label: 'Research' },
 ];
@@ -57,17 +56,6 @@ export const functions = [
   { name: 'General operations', ai: 'Drafts procedures, meeting notes and routine reports', human: 'Corrects and approves them' },
   { name: 'Company history', ai: 'Finds answers in past studies, submissions and deviations, with a link to each document', human: 'Decides what still applies' },
 ];
-
-export const standards = [
-  { name: 'FDA 21 CFR Part 11', text: 'Every electronic signature shows who signed, when and why.' },
-  { name: 'EU GMP Annex 11', text: 'Changes to GMP data leave an audit trail that people can read and review.' },
-  { name: 'EU GMP Annex 22 (draft)', text: 'Generative AI and language models stay out of critical GMP applications.' },
-  { name: 'GAMP 5', text: 'The amount of testing matches the risk of the system.' },
-  { name: 'EU AI Act', text: 'The duties on an AI system depend on its risk class.' },
-];
-
-export const annex22 =
-  'https://health.ec.europa.eu/document/download/5f38a92d-bb8e-4264-8898-ea076e926db6_en?filename=mp_vol4_chap4_annex22_consultation_guideline_en.pdf';
 
 export const services = [
   {
