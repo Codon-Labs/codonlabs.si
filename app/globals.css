@@ -242,8 +242,8 @@ p { text-wrap: pretty; }
 .rules { background: var(--ink); color: #fff; padding-block: var(--gap); }
 .rules h2 { font-size: clamp(40px, 6.6vw, 96px); max-width: 15ch; letter-spacing: -.04em; line-height: 1; }
 .rules-grid, .rules dl div { display: grid; grid-template-columns: 5fr 7fr; gap: 8px clamp(24px, 3vw, 48px); }
-.rules-grid { align-items: end; margin-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(28px, 3vw, 44px); }
-.rules-grid p { font-size: clamp(19px, 1.5vw, 22px); max-width: 56ch; }
+.rules-grid { align-items: baseline; margin-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(28px, 3vw, 44px); }
+.rules-grid p { font-size: clamp(19px, 1.5vw, 22px); max-width: 56ch; text-wrap: balance; }
 .rules dl div { align-items: baseline; padding: 22px 0; border-top: 1px solid #38404F; }
 .rules dl div:last-child { border-bottom: 1px solid #38404F; }
 .rules dt { font-weight: 600; font-size: clamp(20px, 1.8vw, 25px); letter-spacing: -.02em; line-height: 1.3; }
