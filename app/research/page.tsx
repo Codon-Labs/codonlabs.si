@@ -8,8 +8,8 @@ import { newestFirst, topics } from '@/lib/posts';
 const posts = newestFirst();
 
 export const metadata: Metadata = {
-  title: 'Research',
-  description: 'Research and practical notes from Codon Labs on biopharma science, the pharma market and using AI at work.',
+  title: 'Research and Blogs',
+  description: 'Research and blogs from Codon Labs on biopharma science, the pharma market and using AI at work.',
   alternates: { canonical: '/research' },
   robots: posts.length ? undefined : { index: false, follow: true },
 };
@@ -20,7 +20,7 @@ export default function Research() {
       <Nav />
       <main className="pub wrap">
         <header>
-          <h1>Research</h1>
+          <h1>Research and&nbsp;Blogs</h1>
           <p>Biopharma science, the pharma market, and what we learn from putting AI to work.</p>
         </header>
         {posts.length ? (

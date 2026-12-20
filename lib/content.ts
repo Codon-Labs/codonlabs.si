@@ -15,7 +15,7 @@ export const nav = [
   { href: '/#work', label: 'What we do' },
   { href: '/#approach', label: 'How we work' },
   { href: '/#faq', label: 'FAQ' },
-  { href: '/research', label: 'Research' },
+  { href: '/research', label: 'Research and Blogs' },
 ];
 
 export const hero = {

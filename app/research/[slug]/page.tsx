@@ -39,7 +39,7 @@ export default async function Article(props: Props) {
     publisher: { '@type': 'Organization', name: site.name, url: site.url },
   };
   return (
-    <LegalPage title={p.title} byline={`${topics[p.topic].name}, ${longDate(p.date)}`} back={{ href: '/research', label: 'Research' }}>
+    <LegalPage title={p.title} byline={`${topics[p.topic].name}, ${longDate(p.date)}`} back={{ href: '/research', label: 'Research and Blogs' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {p.body.map((b, i) =>
         'h' in b ? (

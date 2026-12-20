@@ -311,8 +311,8 @@ p { text-wrap: pretty; }
 
 /* ---------- Research ---------- */
 .pub { width: 100%; padding-block: clamp(56px, 7vw, 104px) var(--gap); }
-.pub header { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
-.pub h1 { font-size: clamp(64px, 9.2vw, 152px); margin-left: -.04em; }
+.pub header { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(32px, 5vw, 80px); align-items: last baseline; margin-bottom: clamp(48px, 6vw, 88px); }
+.pub h1 { font-size: clamp(64px, 7.8vw, 128px); margin-left: -.04em; }
 .pub header p { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; max-width: 36ch; }
 /* Two topics side by side, the third across the full width */
 .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
