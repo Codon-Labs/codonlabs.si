@@ -1,21 +1,20 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
-import { site } from '@/lib/content';
+import { site, updated } from '@/lib/content';
+import { longDate } from '@/lib/posts';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Privacy', alternates: { canonical: '/privacy' } };
+export const metadata: Metadata = pageMeta('Privacy', 'What personal data Codon Labs collects through codonlabs.si, why, who processes it, how long we keep it, and what your rights are.', '/privacy');
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy" updated="3 November 2026">
+    <LegalPage title="Privacy" updated={longDate(updated.legal)}>
       <p>
         This page explains what personal data Codon Labs (&ldquo;we&rdquo;) collects through this website, why, and what your rights are.
       </p>
 
       <h2>What we collect</h2>
       <ul>
-        <li>
-          <strong>Email:</strong> your address and whatever you write to us.
-        </li>
         <li>
           <strong>Booking a call:</strong> the details you enter in our scheduling calendar, which is provided by Google Calendar appointment scheduling.
         </li>

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
-import { site } from '@/lib/content';
+import { site, updated } from '@/lib/content';
+import { longDate } from '@/lib/posts';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Terms & Conditions', alternates: { canonical: '/terms' } };
+export const metadata: Metadata = pageMeta('Terms & Conditions', 'The terms that apply when you use the Codon Labs website: what the content is for, intellectual property, acceptable use and liability.', '/terms');
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms & Conditions" updated="3 November 2026">
+    <LegalPage title="Terms & Conditions" updated={longDate(updated.legal)}>
       <p>These terms apply to your use of the Codon Labs website. By using the site, you agree to them.</p>
 
       <h2>About this site</h2>

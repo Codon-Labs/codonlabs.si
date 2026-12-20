@@ -3,13 +3,17 @@
 export const site = {
   name: 'Codon Labs',
   url: 'https://codonlabs.si',
+  title: 'Codon Labs | GxP-ready AI consulting for pharma',
+  // Under 160 characters, so Google shows all of it
   description:
-    'AI consulting for pharma. We build GxP-ready AI and automation for Regulatory, Pharmacovigilance, Quality, Clinical and Manufacturing teams, from roadmap to validation.',
+    'AI consulting for pharma: GxP-ready AI and automation for Regulatory, Pharmacovigilance, Quality, Clinical and Manufacturing, from roadmap to validation.',
   bookingUrl:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0c3WjtMjcgxMstVzrR0oe1ZozVC2Gj0uQ6HAtA62n8nMxkjn1zu4yggscYTqJ3lauzCvH8de_g?gv=true',
   email: 'connect@codonlabs.si',
 };
 
+// Change the date when you change the text. Search engines read it from the sitemap.
+export const updated = { home: '2026-12-20', legal: '2026-12-20' };
 
 export const nav = [
   { href: '/#work', label: 'What we do' },

@@ -4,13 +4,12 @@ import Footer from '@/components/Footer';
 import PostList from '@/components/PostList';
 import { site } from '@/lib/content';
 import { newestFirst, topics } from '@/lib/posts';
+import { pageMeta } from '@/lib/seo';
 
 const posts = newestFirst();
 
 export const metadata: Metadata = {
-  title: 'Research and Blogs',
-  description: 'Research and blogs from Codon Labs on biopharma science, the pharma market and using AI at work.',
-  alternates: { canonical: '/research' },
+  ...pageMeta('Research and Blogs', 'Research and blogs from Codon Labs on biopharma science, the pharma market and using AI at work.', '/research'),
   robots: posts.length ? undefined : { index: false, follow: true },
 };
 

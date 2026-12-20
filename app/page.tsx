@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { faqs, functions, hero, services, site } from '@/lib/content';
+import { functions, hero, services, site } from '@/lib/content';
+import { homeGraph } from '@/lib/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import SignOff from '@/components/SignOff';
@@ -15,14 +16,9 @@ import { BookButton } from '@/components/ContactModal';
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraph) }} />
       <Nav />
       <main id="top">
         <section className="hero">
