@@ -4,7 +4,7 @@ export const site = {
   name: 'Codon Labs',
   url: 'https://codonlabs.si',
   description:
-    'AI consulting for pharma. We build GxP-ready AI and automation for regulatory, pharmacovigilance, quality, clinical and manufacturing teams, from roadmap to validation.',
+    'AI consulting for pharma. We build GxP-ready AI and automation for Regulatory, Pharmacovigilance, Quality, Clinical and Manufacturing teams, from roadmap to validation.',
   bookingUrl:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0c3WjtMjcgxMstVzrR0oe1ZozVC2Gj0uQ6HAtA62n8nMxkjn1zu4yggscYTqJ3lauzCvH8de_g?gv=true',
   email: 'connect@codonlabs.si',
@@ -21,7 +21,7 @@ export const nav = [
 
 export const hero = {
   title: ['AI your', 'experts can', 'sign off.'],
-  lede: 'We build AI for pharma teams, from clinical and regulatory to safety, manufacturing and operations. Every statement links to its source, and a qualified person approves the result.',
+  lede: 'We build AI for pharma teams, from Clinical and Regulatory to Safety, Manufacturing and Operations. Every statement links to its source, and a qualified person approves the result.',
 };
 
 // The sign-off example in the hero. Everything here is invented sample data.
@@ -141,7 +141,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Which pharma functions do you work with?',
-    a: 'We work across R&D and clinical, regulatory affairs, pharmacovigilance, quality and compliance, manufacturing and supply, commercial and medical, and general operations. If a process in your organisation is document-heavy, repetitive or hard to scale, we can usually map it and tell you honestly whether AI is the right fix.',
+    a: 'We work across R&D and Clinical, Regulatory Affairs, Pharmacovigilance, Quality and Compliance, Manufacturing and Supply, Commercial and Medical, and General Operations. If a process in your organisation is document-heavy, repetitive or hard to scale, we can usually map it and tell you honestly whether AI is the right fix.',
   },
   {
     q: 'Can you help with AI implementation and digital transformation in a regulated GxP environment?',
