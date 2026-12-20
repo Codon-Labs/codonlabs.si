@@ -1,35 +1,25 @@
 import type { ReactNode } from 'react';
-import { LogoMark } from './Icons';
+import Nav from './Nav';
+import Footer from './Footer';
 
-// Shared shell for the Privacy and Terms pages
-export default function LegalPage({ title, updated, byline, children }: { title: string; updated?: string; byline?: string; children: ReactNode }) {
+// Shared shell for Privacy, Terms and the articles
+export default function LegalPage({ title, updated, byline, back, children }: { title: string; updated?: string; byline?: string; back?: { href: string; label: string }; children: ReactNode }) {
   return (
     <>
-      <header className="legal-top">
-        <div className="wrap">
-          <a href="/" className="brand">
-            <LogoMark />
-            Codon Labs
-          </a>
-          <a href="/">Back to home</a>
-        </div>
-      </header>
+      <Nav />
       <main className="legal">
         <div className="wrap">
+          {back && (
+            <a className="back" href={back.href}>
+              {back.label}
+            </a>
+          )}
           <h1>{title}</h1>
           <p className="updated">{byline ?? `Last updated: ${updated}`}</p>
           {children}
         </div>
       </main>
-      <footer className="footer">
-        <div className="wrap foot-row">
-          <div className="foot-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms &amp; Conditions</a>
-          </div>
-          <p className="foot-copy">© 2026 Codon Labs · All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

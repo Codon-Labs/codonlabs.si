@@ -2,57 +2,39 @@
 
 import { useEffect, useState } from 'react';
 import { nav } from '@/lib/content';
-import { LogoMark } from './Icons';
+import { Logo } from './Icons';
 import { ModalButton } from './ContactModal';
 
 export default function Nav() {
-  const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    const hero = document.querySelector('.hero, .hero3d') as HTMLElement | null;
-    const onScroll = () => setSolid(scrollY > (hero ? hero.offsetHeight - 80 : 40));
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('menu-open', menu);
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
   }, [menu]);
 
   return (
-    <nav className={`nav${solid ? ' solid' : ''}${menu ? ' menu' : ''}`}>
+    <header className="nav">
       <div className="wrap nav-row">
-        <a href="#top" className="brand" aria-label="Codon Labs home" onClick={() => setMenu(false)}>
-          <LogoMark />
-          Codon Labs
+        <a href="/" className="brand" onClick={() => setMenu(false)}>
+          <Logo />
         </a>
-        <div className="links">
+        <nav className={`links${menu ? ' open' : ''}`} id="menu" aria-label="Main" onClick={() => setMenu(false)}>
           {nav.map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>
           ))}
-          <ModalButton tab="book" className="btn btn-blue">
+          <ModalButton tab="book" className="btn btn-ink">
             Book a call
           </ModalButton>
-        </div>
-        <button type="button" className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          <span />
-          <span />
+        </nav>
+        <button type="button" className="menu-btn" aria-controls="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          {menu ? 'Close' : 'Menu'}
         </button>
       </div>
-      <div className="mobile-menu" onClick={() => setMenu(false)}>
-        {nav.map((l, i) => (
-          <a key={l.href} href={l.href} style={{ transitionDelay: `${0.05 + i * 0.04}s` }}>
-            {l.label}
-          </a>
-        ))}
-        <ModalButton tab="book" className="btn btn-blue">
-          Book a call
-        </ModalButton>
-      </div>
-    </nav>
+    </header>
   );
 }

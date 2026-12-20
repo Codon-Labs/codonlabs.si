@@ -12,58 +12,88 @@ export const site = {
   email: 'connect@codonlabs.si',
 };
 
-import { insights } from './insights';
 
 export const nav = [
-  { href: '#services', label: 'Services' },
-  { href: '#approach', label: 'Approach' },
-  { href: '#faq', label: 'FAQ' },
-  // The Insights link appears automatically once the first article is published
-  ...(insights.length ? [{ href: '/insights', label: 'Insights' }] : []),
+  { href: '/#work', label: 'What we do' },
+  { href: '/#approach', label: 'How we work' },
+  { href: '/#standards', label: 'Standards' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/research', label: 'Research' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 export const hero = {
-  tag: 'AI-first consultancy for the pharmaceutical industry',
-  lede: 'We find where your processes lag and translate them into compliant, GxP-ready AI systems that run themselves, from the lab bench to the market.',
+  title: ['AI your', 'quality team', 'can sign off.'],
+  lede: 'We build AI for regulatory, safety, quality and clinical teams in pharma. Every statement links to its source, and a qualified person approves the result.',
 };
 
-export const decoderPairs: [string, string][] = [
-  ['ATG', 'Automate'],
-  ['GCA', 'Validate'],
-  ['TTC', 'Accelerate'],
-  ['CAG', 'Comply'],
-  ['GAT', 'Discover'],
-  ['CCT', 'Scale'],
-];
-
-export const manifesto = {
-  text: 'Pharma runs on processes designed before AI existed. Every handover, every manual check, every spreadsheet holds value that is waiting to be',
-  highlight: 'expressed.',
-  shifts: [
-    { from: 'Pilots that stall', to: 'AI in production' },
-    { from: 'Line-by-line manual review', to: 'Review by exception' },
-    { from: 'Scattered tools', to: 'One governed system' },
+// The sign-off example in the hero. Everything here is invented sample data.
+export const example = {
+  id: 'DEV-0147',
+  name: 'Tablet coating, line 2',
+  record: [
+    { n: 1, time: '08:40', text: 'Coating started. Inlet air set to 60 °C. Limit 55 to 65 °C.' },
+    { n: 2, time: '09:12', text: 'Inlet air reads 67.4 °C. Alarm raised.' },
+    { n: 3, time: '09:18', text: 'Operator pauses spraying. Supervisor informed.' },
+    { n: 4, time: '09:31', text: 'Inlet air back to 61.0 °C. Spraying restarted.' },
+    { n: 5, time: '10:05', text: 'Ten tablets sampled. Appearance test passed.' },
+  ],
+  draft: [
+    { text: 'At 09:12 the inlet air reached 67.4 °C, above the 65 °C limit.', sources: [1, 2] },
+    { text: 'The operator paused spraying at 09:18 and informed the supervisor.', sources: [3] },
+    { text: 'Spraying restarted at 09:31, 19 minutes after the alarm.', sources: [2, 4] },
+    { text: 'The cause was a faulty temperature sensor.', sources: [] as number[] },
   ],
 };
 
+// Norstella-commissioned research with 100 senior pharma leaders, published by Evaluate on 14 December 2026
+export const adoption = {
+  done: 4,
+  pilot: 17,
+  plan: 56,
+  source: 'https://www.evaluate.com/blog/how-to-choose-an-ai-vendor-for-pharma',
+};
+
+export const functions = [
+  { name: 'Regulatory affairs', ai: 'Drafts protocols and regulatory content', human: 'Edits and approves the text' },
+  { name: 'Clinical', ai: 'Assembles sections of the clinical study report', human: 'Checks the data and the conclusions' },
+  { name: 'Pharmacovigilance', ai: 'Turns emails, forms and calls into structured cases, and screens literature', human: 'Assesses and confirms every case' },
+  { name: 'Quality', ai: 'Sorts deviations and drafts the summary', human: 'Decides the cause and the action' },
+  { name: 'Manufacturing', ai: 'Reads the batch record and lists the exceptions', human: 'Reviews the exceptions' },
+  { name: 'Medical and commercial', ai: 'Drafts replies from approved responses, and pre-checks promotional material', human: 'Approves before anything is sent' },
+  { name: 'General operations', ai: 'Drafts procedures, meeting notes and routine reports', human: 'Corrects and approves them' },
+  { name: 'Company history', ai: 'Finds answers in past studies, submissions and deviations, with a link to each document', human: 'Decides what still applies' },
+];
+
+export const standards = [
+  { name: 'FDA 21 CFR Part 11', text: 'Every electronic signature shows who signed, when and why.' },
+  { name: 'EU GMP Annex 11', text: 'Changes to GMP data leave an audit trail that people can read and review.' },
+  { name: 'EU GMP Annex 22 (draft)', text: 'Generative AI and language models stay out of critical GMP applications.' },
+  { name: 'GAMP 5', text: 'The amount of testing matches the risk of the system.' },
+  { name: 'EU AI Act', text: 'The duties on an AI system depend on its risk class.' },
+];
+
+export const annex22 =
+  'https://health.ec.europa.eu/document/download/5f38a92d-bb8e-4264-8898-ea076e926db6_en?filename=mp_vol4_chap4_annex22_consultation_guideline_en.pdf';
+
 export const services = [
   {
-    title: 'AI readiness & roadmap',
+    title: 'AI readiness and roadmap',
     text: 'We assess your processes, data and governance, then rank every AI opportunity by value, risk and effort. You leave with a roadmap your quality team can sign off.',
     items: ['Process and data maturity map', 'Prioritised use-case portfolio', 'Business case per use case', '90-day implementation plan'],
   },
   {
-    title: 'Automation & AI agents',
+    title: 'Automation and AI agents',
     text: 'We design and build the workflows and AI agents that take repetitive, document-heavy work off your experts’ desks, connected to the systems you already use.',
     items: ['Agentic workflows', 'Document drafting and review', 'Integration with QMS, RIM, safety and ERP', 'Human-in-the-loop controls'],
   },
   {
-    title: 'GxP-ready AI & validation',
+    title: 'GxP-ready AI and validation',
     text: 'AI an inspector can follow. Risk-based validation, audit trails and data integrity are built in from day one, aligned with GAMP 5, EU GMP Annex 11, draft Annex 22 and the EU AI Act.',
     items: ['AI risk classification', 'Risk-based validation strategy', 'AI governance framework', 'Inspection readiness'],
   },
   {
-    title: 'Enablement & operating model',
+    title: 'Training and ownership',
     text: 'Tools only stick when people trust them. We train your teams, set clear ownership and measure results, so value keeps growing after we hand over.',
     items: ['AI literacy training', 'Centre of excellence set-up', 'KPI and value tracking', 'Change management'],
   },
@@ -110,7 +140,7 @@ export const engagements = [
 export const faqs: { q: string; a: string }[] = [
   {
     q: 'What is Codon Labs and what services do you offer?',
-    a: 'Codon Labs is an AI-first consultancy for the pharmaceutical industry. We offer four services: AI readiness and roadmap, automation and AI agents, GxP-ready AI and validation, and enablement and operating model. In short, we find where your processes lag and turn them into compliant AI systems that run themselves, from the lab bench to the market.',
+    a: 'Codon Labs is an AI-first consultancy for the pharmaceutical industry. We offer four services: AI readiness and roadmap, automation and AI agents, GxP-ready AI and validation, and training and ownership. In short, we find where your processes lag and build AI that does the preparation while your experts check it and sign it off.',
   },
   {
     q: 'How is Codon Labs different from large consultancies and generic AI vendors?',
@@ -118,7 +148,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Which pharma functions do you work with?',
-    a: 'We work across R&D and clinical, regulatory affairs, pharmacovigilance, quality and compliance, manufacturing and supply, and commercial and medical. If a process in your organisation is document-heavy, repetitive or hard to scale, we can usually map it and tell you honestly whether AI is the right fix.',
+    a: 'We work across R&D and clinical, regulatory affairs, pharmacovigilance, quality and compliance, manufacturing and supply, commercial and medical, and general operations. If a process in your organisation is document-heavy, repetitive or hard to scale, we can usually map it and tell you honestly whether AI is the right fix.',
   },
   {
     q: 'Can you help with AI implementation and digital transformation in a regulated GxP environment?',

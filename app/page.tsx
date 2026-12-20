@@ -1,28 +1,17 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
-import { engagements, faqs, hero, manifesto, services, site } from '@/lib/content';
+import { annex22, faqs, functions, hero, services, site, standards } from '@/lib/content';
 import Nav from '@/components/Nav';
-import HeroScene from '@/components/HeroScene';
-import Decoder from '@/components/Decoder';
-import Manifesto from '@/components/Manifesto';
+import Footer from '@/components/Footer';
+import SignOff from '@/components/SignOff';
+import Adoption from '@/components/Adoption';
 import Approach from '@/components/Approach';
-import Spotlight from '@/components/Spotlight';
-import { ModalButton } from '@/components/ContactModal';
 import Faq from '@/components/Faq';
-import { Arrow, LogoMark } from '@/components/Icons';
+import Reveal from '@/components/Reveal';
+import ServiceArt from '@/components/ServiceArt';
+import Start from '@/components/Start';
+import { ModalButton } from '@/components/ContactModal';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
-
-const d = (delay: string) => ({ '--d': delay }) as CSSProperties;
-
-// A fixed strand of codons for the scrolling band, with every start codon highlighted
-const sequence = (() => {
-  let s = 42;
-  const rand = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
-  return Array.from({ length: 70 }, (_, i) =>
-    i % 9 === 4 ? 'ATG' : Array.from({ length: 3 }, () => 'ACGT'[Math.floor(rand() * 4)]).join(''),
-  );
-})();
 
 export default function Home() {
   const faqJsonLd = {
@@ -35,92 +24,71 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Nav />
       <main id="top">
-        {/* Hero */}
-        <HeroScene
-          lockup={
-            <>
-              <span className="lk-word">Codon Labs</span>
-              <span className="lk-tag">AI-first consulting for pharma</span>
-            </>
-          }
-        >
-          <div className="wrap hero-inner">
-            <span className="tag rise">
-              <i />
-              {hero.tag}
-            </span>
-            <h1 className="rise" style={d('.08s')}>
-              Pharma, <span className="soft">translated.</span>
+        <section className="hero">
+          <div className="wrap">
+            <h1>
+              {hero.title.map((line) => (
+                <span key={line}>{line} </span>
+              ))}
             </h1>
-            <p className="hero-lede rise" style={d('.18s')}>
-              {hero.lede}
-            </p>
-            <div className="actions rise" style={d('.26s')}>
-              <ModalButton tab="book" className="btn btn-light">
-                Book a call <Arrow />
+            <div className="hero-copy">
+              <p>{hero.lede}</p>
+              <ModalButton tab="book" className="btn btn-white">
+                Book a call
               </ModalButton>
-              <a href="#services" className="btn btn-ghost">
-                What we do
-              </a>
-            </div>
-            <div className="hero-foot rise" style={d('.36s')}>
-              <Decoder />
-              <div className="scroll-cue">
-                <span />
-                Scroll to assemble
-              </div>
-            </div>
-          </div>
-        </HeroScene>
-        <section className="seq-band" aria-hidden="true">
-          <div className="sequence">
-            <div className="seq-track">
-              {[...sequence, ...sequence].map((c, i) => (
-                <span key={i} className={c === 'ATG' ? 'start' : undefined}>
-                  {c}
-                </span>
-              ))}
             </div>
           </div>
         </section>
 
-        {/* Manifesto */}
-        <section className="block manifesto">
+        <section className="demo">
           <div className="wrap">
-            <p className="label">Why we exist</p>
-            <Manifesto />
-            <div className="shifts">
-              {manifesto.shifts.map((s, i) => (
-                <div className="shift reveal" style={d(`${i * 0.08}s`)} key={s.to}>
-                  <span className="from">{s.from}</span>
-                  <Arrow />
-                  <span className="to">{s.to}</span>
-                </div>
-              ))}
+            <div className="demo-head">
+              <h2>Check the draft, then sign it.</h2>
+              <p>AI has written up a deviation, but one sentence has no source. Select each sentence to see where it came from, remove the bad one, and sign.</p>
             </div>
+            <Reveal>
+              <SignOff />
+            </Reveal>
           </div>
         </section>
 
-        {/* Services */}
-        <section className="block services" id="services">
+        <Adoption />
+
+        <section className="block wrap" id="work">
+          <h2>AI prepares the work. Your experts decide.</h2>
+          <table className="fn">
+            <thead>
+              <tr>
+                <th scope="col">Team</th>
+                <th scope="col">What the AI does</th>
+                <th scope="col">What your expert does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {functions.map((f) => (
+                <tr key={f.name}>
+                  <th scope="row">{f.name}</th>
+                  <td data-label="AI">{f.ai}</td>
+                  <td data-label="Your expert">{f.human}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="block mist" id="approach">
           <div className="wrap">
-            <div className="head">
-              <p className="label reveal">What we do</p>
-              <h2 className="reveal">
-                AI consulting for pharma, from <span>first idea to validated system.</span>
-              </h2>
-            </div>
-            <Spotlight className="svc-grid">
-              {services.map((s, i) => (
-                <article className="svc spot reveal" style={d(`${(i % 2) * 0.08}s`)} key={s.title}>
-                  <div className="svc-top">
-                    <span className="svc-num">0{i + 1}</span>
-                    <span className="codon">
-                      {[0, 1, 2].map((n) => (
-                        <i key={n} className={n <= i % 3 ? 'on' : undefined} />
-                      ))}
-                    </span>
-                  </div>
+            <h2>Three steps from process to working system</h2>
+            <Approach />
+          </div>
+        </section>
+
+        <section className="block wrap svc" id="services">
+          <h2>What you can hire us for</h2>
+          <div className="stack">
+            {services.map((s, i) => (
+              <article key={s.title} style={{ '--i': i } as React.CSSProperties}>
+                <div className="svc-copy">
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <ul>
@@ -128,94 +96,67 @@ export default function Home() {
                       <li key={it}>{it}</li>
                     ))}
                   </ul>
-                </article>
-              ))}
-            </Spotlight>
+                </div>
+                <ServiceArt index={i} />
+              </article>
+            ))}
+          </div>
+          <div className="svc-help">
+            <p>Not sure which one you need? Tell us about the process and we’ll tell you where to start.</p>
+            <ModalButton tab="message" className="btn btn-line">
+              Send a message
+            </ModalButton>
           </div>
         </section>
 
-        {/* Approach */}
-        <section className="block approach" id="approach">
+        <section className="rules" id="standards">
           <div className="wrap">
-            <Approach />
-          </div>
-        </section>
-
-        {/* Engagements */}
-        <section className="block engage" id="engage">
-          <div className="wrap">
-            <div className="head">
-              <p className="label reveal">Working together</p>
-              <h2 className="reveal">
-                Three ways <span>to start.</span>
-              </h2>
+            <h2>Some decisions should not go to generative AI.</h2>
+            <div className="rules-grid">
+              <h3>The rules we design to</h3>
+              <p>
+                The <a href={annex22}>draft of EU GMP Annex 22</a> keeps generative AI out of critical manufacturing decisions, and we design to that line. We use it to draft, summarise and prepare. When a process needs a simpler
+                tool, we say so.
+              </p>
             </div>
-            <div className="en-grid">
-              {engagements.map((e, i) => (
-                <div className={`en reveal${i === 0 ? ' featured' : ''}`} style={d(`${i * 0.08}s`)} key={e.name}>
-                  <span className="en-tag">{e.tag}</span>
-                  <h3>{e.name}</h3>
-                  <p>{e.text}</p>
-                  <ModalButton tab="book" className="en-link">
-                    Discuss a {e.name.toLowerCase()} <Arrow />
-                  </ModalButton>
+            <dl>
+              {standards.map((s) => (
+                <div key={s.name}>
+                  <dt>{s.name}</dt>
+                  <dd>{s.text}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="block faq-sec" id="faq">
-          <div className="wrap">
-            <div className="head">
-              <p className="label reveal">FAQ</p>
-              <h2 className="reveal">
-                Frequently asked <span>questions.</span>
-              </h2>
-            </div>
-            <Faq />
-          </div>
+        <Start />
+
+        <section className="block wrap faq-sec" id="faq">
+          <h2>Questions</h2>
+          <Faq />
         </section>
 
-        {/* Contact */}
-        <section className="block contact" id="contact">
+        <section className="contact" id="contact">
           <div className="wrap">
-            <p className="label">Contact</p>
-            <h2 className="reveal">
-              Let&apos;s find your <span>start codon.</span>
-            </h2>
-            <div className="contact-row reveal">
+            <h2>Show us the process that slows you down.</h2>
+            <div className="contact-row">
               <p>
-                Tell us where your teams lose the most time. In 30 minutes we&apos;ll show you where AI can help first.
-                <br />
-                Or write to us at{' '}
-                <a className="contact-mail" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
+                In 30 minutes we will tell you where AI can help first, and where it can’t. Or write to <a href={`mailto:${site.email}`}>{site.email}</a>.
               </p>
-              <div className="contact-actions">
-                <ModalButton tab="book" className="btn btn-light">
-                  Book a call <Arrow />
+              <div className="actions">
+                <ModalButton tab="book" className="btn btn-white">
+                  Book a call
                 </ModalButton>
-                <ModalButton tab="message" className="btn btn-ghost">
-                  Send us a message
+                <ModalButton tab="message" className="btn btn-outline">
+                  Send a message
                 </ModalButton>
               </div>
             </div>
           </div>
         </section>
       </main>
-
-      <footer className="footer">
-        <div className="wrap foot-row">
-          <div className="foot-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms &amp; Conditions</a>
-          </div>
-          <p className="foot-copy">© 2026 Codon Labs · All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

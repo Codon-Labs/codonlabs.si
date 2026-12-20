@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/content';
-import { insights } from '@/lib/insights';
+import { postsIn } from '@/lib/posts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
@@ -8,9 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
     { url: `${site.url}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
   ];
-  if (insights.length) {
-    pages.push({ url: `${site.url}/insights`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 });
-    for (const a of insights) pages.push({ url: `${site.url}/insights/${a.slug}`, lastModified: new Date(a.date), changeFrequency: 'yearly', priority: 0.6 });
+  for (const section of ['blog', 'research'] as const) {
+    const list = postsIn(section);
+    if (!list.length) continue;
+    pages.push({ url: `${site.url}/${section}`, lastModified: new Date(list[0].date), changeFrequency: 'weekly', priority: 0.7 });
+    for (const p of list) pages.push({ url: `${site.url}/${section}/${p.slug}`, lastModified: new Date(p.date), changeFrequency: 'yearly', priority: 0.6 });
   }
   return pages;
 }

@@ -4,14 +4,13 @@ import { faqs } from '@/lib/content';
 export default function Faq() {
   return (
     <div className="faq-list">
-      {faqs.map((f, i) => (
-        <details className="faq reveal" style={{ '--d': `${(i % 4) * 0.05}s` } as React.CSSProperties} key={f.q}>
+      {faqs.map((f) => (
+        <details className="faq" key={f.q}>
           <summary>
-            <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
-            <span className="faq-q">{f.q}</span>
+            {f.q}
             <span className="faq-icon" aria-hidden="true" />
           </summary>
-          <p className="faq-a">{f.a}</p>
+          <p>{f.a}</p>
         </details>
       ))}
     </div>
