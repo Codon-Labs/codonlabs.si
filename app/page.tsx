@@ -6,6 +6,7 @@ import SignOff from '@/components/SignOff';
 import Adoption from '@/components/Adoption';
 import Approach from '@/components/Approach';
 import Faq from '@/components/Faq';
+import HeroArt from '@/components/HeroArt';
 import Reveal from '@/components/Reveal';
 import ServiceArt from '@/components/ServiceArt';
 import Start from '@/components/Start';
@@ -26,17 +27,18 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="wrap">
-            <h1>
-              {hero.title.map((line) => (
-                <span key={line}>{line} </span>
-              ))}
-            </h1>
             <div className="hero-copy">
+              <h1>
+                {hero.title.map((line) => (
+                  <span key={line}>{line} </span>
+                ))}
+              </h1>
               <p>{hero.lede}</p>
-              <ModalButton tab="book" className="btn btn-white">
+              <ModalButton tab="book" className="btn btn-hero">
                 Book a call
               </ModalButton>
             </div>
+            <HeroArt />
           </div>
         </section>
 

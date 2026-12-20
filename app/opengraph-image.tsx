@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Codon Labs: AI your quality team can sign off.';
+export const alt = 'Codon Labs: AI your experts can sign off.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -21,10 +21,10 @@ export default async function OpengraphImage() {
           Codon Labs
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 108, letterSpacing: -4.6, lineHeight: 1.02 }}>
-          <div>AI your quality team</div>
+          <div>AI your experts</div>
           <div style={{ color: '#1F3FD6' }}>can sign off.</div>
         </div>
-        <div style={{ fontSize: 32, color: '#4A5464' }}>AI for regulated pharma</div>
+        <div style={{ fontSize: 32, color: '#4A5464' }}>AI for pharma teams</div>
       </div>
     ),
     { ...size, fonts: [{ name: 'Instrument Sans', data: font, weight: 600, style: 'normal' }] },

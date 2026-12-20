@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: 'Codon Labs | GxP-ready AI consulting for pharma', template: '%s · Codon Labs' },
   description: site.description,
   openGraph: {
-    title: 'Codon Labs: AI your quality team can sign off.',
+    title: 'Codon Labs: AI your experts can sign off.',
     description: 'GxP-ready AI consulting and automation for the pharmaceutical industry.',
     url: '/',
     siteName: 'Codon Labs',

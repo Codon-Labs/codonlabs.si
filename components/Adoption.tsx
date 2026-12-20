@@ -9,7 +9,7 @@ const groups = [
   { key: 'done', count: done, label: 'have fully rolled them out' },
   { key: 'pilot', count: pilot, label: 'are in pilot' },
   { key: 'plan', count: plan, label: 'say they will build them' },
-  { key: 'rest', count: 100 - done - pilot - plan, label: 'are not explained in the source' },
+  { key: 'rest', count: 100 - done - pilot - plan, label: 'everyone else' },
 ].map((g, i, all) => ({ ...g, from: all.slice(0, i).reduce((n, x) => n + x.count, 0) }));
 
 const squares = groups.flatMap((g) => Array.from({ length: g.count }, () => g.key));
@@ -22,7 +22,7 @@ export default function Adoption() {
     const n = Math.round(progress * 100);
     track.current?.querySelectorAll('.squares i').forEach((sq, i) => sq.classList.toggle('off', i >= n));
     track.current?.querySelectorAll('[data-count]').forEach((el, i) => {
-      el.textContent = String(Math.min(groups[i].count, Math.max(0, n - groups[i].from)));
+      el.textContent = `${Math.min(groups[i].count, Math.max(0, n - groups[i].from))}%`;
     });
   }, []);
   useScrub(track, draw, 0.12);
@@ -33,28 +33,21 @@ export default function Adoption() {
         <h2>
           Many pharma teams plan AI agents. <span>Few have finished.</span>
         </h2>
-        <figure data-scrub>
-          <div className="squares" aria-hidden="true">
+        <div data-scrub role="img" aria-label={`Of 100 senior pharma leaders: ${groups.map((g) => `${g.count}% ${g.label}`).join(', ')}.`}>
+          <div className="squares">
             {squares.map((key, i) => (
               <i key={i} className={key} />
             ))}
           </div>
-          <figcaption>
-            <ul>
-              {groups.map((g) => (
-                <li key={g.key} className={g.key}>
-                  <strong aria-hidden="true" data-count style={{ minWidth: `${String(g.count).length}ch` }}>
-                    {g.count}
-                  </strong>
-                  <span className="sr">{g.count}</span> {g.label}
-                </li>
-              ))}
-            </ul>
-            <p>
-              Answers from 100 senior pharma leaders. <a href={adoption.source}>Norstella research, published by Evaluate, December 2026</a>
-            </p>
-          </figcaption>
-        </figure>
+          <ul className="key">
+            {groups.map((g) => (
+              <li key={g.key} className={g.key}>
+                <strong data-count>{g.count}%</strong>
+                {g.label}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

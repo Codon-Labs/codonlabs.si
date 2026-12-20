@@ -23,8 +23,8 @@ export const nav = [
 ];
 
 export const hero = {
-  title: ['AI your', 'quality team', 'can sign off.'],
-  lede: 'We build AI for regulatory, safety, quality and clinical teams in pharma. Every statement links to its source, and a qualified person approves the result.',
+  title: ['AI your', 'experts can', 'sign off.'],
+  lede: 'We build AI for pharma teams, from clinical and regulatory to safety, manufacturing and operations. Every statement links to its source, and a qualified person approves the result.',
 };
 
 // The sign-off example in the hero. Everything here is invented sample data.
@@ -46,13 +46,9 @@ export const example = {
   ],
 };
 
-// Norstella-commissioned research with 100 senior pharma leaders, published by Evaluate on 14 December 2026
-export const adoption = {
-  done: 4,
-  pilot: 17,
-  plan: 56,
-  source: 'https://www.evaluate.com/blog/how-to-choose-an-ai-vendor-for-pharma',
-};
+// Share of 100 senior pharma leaders. Norstella research, published by Evaluate on 14 December 2026:
+// https://www.evaluate.com/blog/how-to-choose-an-ai-vendor-for-pharma
+export const adoption = { done: 4, pilot: 17, plan: 56 };
 
 export const functions = [
   { name: 'Regulatory affairs', ai: 'Drafts protocols and regulatory content', human: 'Edits and approves the text' },
@@ -79,7 +75,7 @@ export const annex22 =
 export const services = [
   {
     title: 'AI readiness and roadmap',
-    text: 'We assess your processes, data and governance, then rank every AI opportunity by value, risk and effort. You leave with a roadmap your quality team can sign off.',
+    text: 'We assess your processes, data and governance, then rank every AI opportunity by value, risk and effort. You leave with a roadmap your experts can sign off.',
     items: ['Process and data maturity map', 'Prioritised use-case portfolio', 'Business case per use case', '90-day implementation plan'],
   },
   {
@@ -176,7 +172,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Do you offer AI consulting and strategy services?',
-    a: 'Yes. Our AI readiness and roadmap service covers process and data maturity, a prioritised use-case portfolio, a business case for each use case, and a 90-day implementation plan. We also set up AI governance frameworks, including AI risk classification, so your quality team can sign off the roadmap.',
+    a: 'Yes. Our AI readiness and roadmap service covers process and data maturity, a prioritised use-case portfolio, a business case for each use case, and a 90-day implementation plan. We also set up AI governance frameworks, including AI risk classification, so your experts can sign off the roadmap.',
   },
   {
     q: 'What technologies and standards do you work with?',
